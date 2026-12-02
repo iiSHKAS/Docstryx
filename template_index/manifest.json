@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-23T13:23:12Z",
+  "generated_at": "2026-12-02T05:00:40Z",
   "app": {
     "version": "1.2.7",
     "asset_name": "Docstryx.exe",
@@ -17,7 +17,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.7.0",
+      "version": "1.5.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -62,7 +62,7 @@
           "aliases": [
             "IR"
           ],
-          "template_version": "1.7.0",
+          "template_version": "1.5.0",
           "keyword": "ITP",
           "columns": [
             "RFI Number",
@@ -100,7 +100,7 @@
             "Drawing or Document Nos.": "Found below the text 'Drawings no/ remarks'. Copy every drawing number exactly as written, one per line, keeping the line breaks. A line may be drawn through the text, or the text may touch the cell border: ignore the line and read each letter by its shape (C is open with no inner bar, G has a small horizontal bar inside its opening). Never correct, merge or drop a number.",
             "Description": "Extract the text found in the box below 'Item description'.",
             "Result of the Inspection": "Look ONLY at Section 20 'Result of the inspection'. Each option has its own checkbox immediately to the LEFT of its label: Approved, Approved with comments, Reschedule, Rejected. Examine every checkbox carefully for a checkmark. A mark can be a tick to the left of, to the right of or under the word, or a circle/oval around the word. If an earlier mark was cancelled (crossed out with an X, a scribble or a line through it), the cancelled mark does not count: ignore it and use the option that carries the remaining valid mark (the last one made); a cancelled mark never makes the result 'more than one marked'. If exactly one checkbox is marked, output only the matching value: Approved -> Accepted, Approved with comments -> Acc. with comments, Reschedule -> Reschedule, Rejected -> Rejected. Never guess or infer a result. If no checkbox is marked (or more than one appears marked), before defaulting to Ongoing inspection you must check Section 21 ONLY: look for any handwritten signature above the word 'Signature' in either of the two signature boxes of Section 21 specifically. Completely IGNORE any handwriting, initials, stamps, or signatures found in the margin at the bottom of the page (the printed strip below Section 21, typically used for document-control or receipt marks) — that area is NEVER part of Section 21 and must never be treated as an approval signature, no matter how similar it looks. Only a signature physically inside one of the two Section 21 signature boxes counts. If such a signature is present there, output 'No approval selected despite signature present' instead. If there is no signature inside those two Section 21 boxes (even if there is handwriting in the bottom margin), output Ongoing inspection.",
-            "Comments": "Extract the text found in the 'General Comments' section, and ignore any text found in the margin at the bottom of the page.",
+            "Comments": "Extract the actual written comments from the 'General Comments' section. Also inspect the page margins, including the bottom margin, for inspection comments, even when the comments box is blank. Copy legible inspection notes that continue the box text or clearly concern this inspection, preserving their wording and line breaks. Exclude document-receipt marks such as a receiving signature, receiving initials, a Received stamp, or a receipt date or time. When a receipt mark and a real comment appear together, copy the comment and omit only the receipt mark. If the comments box and margins contain no readable inspection comment, return an empty string.",
             "Engineer Approval Date": "Found in Section 21 'Project QHSSE Approval' — this is the LEFT approval box, to the left of Section 22 'PMT Approval'. Read the handwritten date directly above the word 'Signature' in this box only. If that box has only a signature with no handwritten date next to or above it, leave this field empty. Never take a date from Section 22 or from the bottom-margin receive date for this field.",
             "SM Approval Date": "Found in Section 22 'PMT Approval' — this is the RIGHT approval box, to the right of Section 21 'Project QHSSE Approval'. Read the handwritten date directly above the word 'Signature' in this box only. This box very often has only a signature with no date of its own: in that specific case, as an intentional exception to the general rule against borrowing values from a neighboring field, use the handwritten date found in Section 21 'Project QHSSE Approval' instead (the same date as Engineer Approval Date). If Section 21 also has no handwritten date, leave this field empty. Never use the bottom-margin receive date for this field.",
             "Remarks": "Always leave this column empty — it is filled in automatically after extraction based on the inspection result.",
@@ -110,7 +110,7 @@
           "ai_input_scope": "first_page_only",
           "row_color_rules": {
             "version": 2,
-            "enabled": false,
+            "enabled": true,
             "rules": [
               {
                 "id": "legacy-1",
@@ -366,14 +366,14 @@
       "tags": [
         "DC"
       ],
-      "version": "1.7.0",
+      "version": "1.5.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
         "version": 2,
         "template": {
           "intake_rules": {
-            "enabled": false,
+            "enabled": true,
             "silent_update": true,
             "result_column": "Result of the Inspection",
             "revision_column": "",
@@ -408,7 +408,7 @@
           "aliases": [
             "MIR"
           ],
-          "template_version": "1.7.0",
+          "template_version": "1.5.0",
           "keyword": "Request for Inspected Material",
           "columns": [
             "MIR Number",
@@ -443,13 +443,13 @@
             "Quantity": "Located next to the text 'Qty'. Always extract the complete text of this field exactly as printed, from its very first word to its very last word — never a partial or shortened version, and never leave it empty if any text is visible on this line. On some documents this line's underline is broken or dashed with a visible gap partway through (for example a quantity such as '4 Rafters' followed further along the same line by extra text such as a batch number), and the text can appear split into two parts around that gap; if you notice this, still combine both parts into one single value (the gap is only a printing artifact in the underline, not two separate fields). If there is no such gap, simply extract the full text as usual — do not search for a second part that is not there.",
             "Supplier": "Located next to the text 'Supplier'.",
             "Description of Materials": "Located next to the text 'Description of Materials'.",
-            "Result of the Inspection": "Look at the 'PDC's Comments' section, which has exactly three printed options: 'Approved', 'Approved with Comments' and 'Rejected' (an older form may print 'Not Approved' instead of 'Rejected'). Determine the result ONLY from which of these options has a handwritten mark placed on its own word — never decide this from anything else on the page. A mark can be a tick to the left of, to the right of or under the word, or a circle/oval around the word. If an earlier mark was cancelled (crossed out with an X, a scribble or a line through it), the cancelled mark does not count: ignore it and use the option that carries the remaining valid mark (the last one made); a cancelled mark never makes the result 'more than one marked'. Mapping: Approved -> Accepted. Approved with Comments -> Acc. with comments. Rejected (or Not Approved) -> Rejected. If none of the options has a valid mark, the result is 'Ongoing inspection'. Base this decision on the mark alone: completely ignore any handwritten comments, notes, or remarks written anywhere on the page (inside the Comments box or in the bottom margin), even when that text describes rejected, missing, or non-conforming items — that text belongs only in the separate 'Comments' column and must never change the value of this column. Do not mistake unrelated pen marks (such as signatures elsewhere on the page) for this mark.",
+            "Result of the Inspection": "Look at the 'PDC's Comments' section, which has exactly three printed options: 'Approved', 'Approved with Comments' and 'Rejected' (an older form may print 'Not Approved' instead of 'Rejected'). Determine the result ONLY from which of these options has a handwritten mark placed on its own word — never decide this from anything else on the page. A mark can be a tick to the left of, to the right of or under the word, or a circle/oval around the word. If an earlier mark was cancelled (crossed out with an X, a scribble or a line through it), the cancelled mark does not count: ignore it and use the option that carries the remaining valid mark (the last one made); a cancelled mark never makes the result 'more than one marked'. Mapping: Approved -> Accepted. Approved with Comments -> Acc. with comments. Rejected (or Not Approved) -> Rejected. If none of the options has a valid mark, the result is 'Ongoing inspection'. Base this decision on the mark alone: completely ignore any handwritten comments, notes, or remarks written anywhere on the page (inside the Comments box or in the bottom margin), even when that text describes rejected, missing, or non-conforming items — that text belongs only in the separate 'Comments' column and must never change the value of this column. Do not mistake unrelated pen marks (such as signatures elsewhere on the page) for this mark. The Date / Time / Signature rows under the comments, and the 'DC Received from ... Contractor' box, never decide this column: only a mark on one of the three printed options does.",
             "SEPDC Representatives": "If the document number contains the letter 'E', the representative is 'Hamid Altaf'. If it does not contain that letter, the discipline is Civil and the representative is 'Ahmed Din'.",
-            "Comments": "Ignore any text written in the margin at the bottom of the page. If there is no text in the Comments section itself, leave this field empty.",
+            "Comments": "Extract the actual written comments of the PDC's Comments section: the handwritten notes in the large area under the three options, and any handwritten notes that continue below the printed form (under the line 'Acceptance does not relieve the contractor...' or elsewhere in the margins), preserving their wording, numbering and line breaks. A comment is descriptive text about the material or the inspection (sentences, numbered or lettered remarks). NOT comments, never copy them: the engineer's Date / Time / Signature row; everything in the 'DC Received from ... Contractor' box (contractor name, date, time, signature); a receipt date, time, signature, initials or 'Received' stamp written in the bottom margin (typically at the bottom-right) - these are receipt marks even when handwritten. When a receipt mark and a real comment appear together, copy the comment and omit only the receipt mark. If there is no readable inspection comment, return an empty string.",
             "Status": "If the approval type is 'Approved' or 'Accepted', the status is 'Closed'. If it is 'Not Approved' or 'Ongoing inspection', the status is 'Open'.",
-            "Engineer Approval Date": "Extract the date only from the second-to-last box, and ignore any other dates or text in the margins. If the approval type is 'Ongoing inspection', or if there is no date in that box, leave this field empty. Otherwise this is an actual completed-event date: it must not be later than the trusted current date and must not be earlier than Inspection Date. Apply these time constraints only to resolve two or more genuinely plausible visual readings of an unclear handwritten digit. Never alter a visually clear date; if a clear date violates a constraint, preserve it and flag a validation conflict for user review.",
+            "Engineer Approval Date": "Found in the engineer's own signature row: the row printed 'Date :', 'Time:', 'Signature:' that sits directly UNDER the 'PDC's Comments' area (below the options and any handwritten comments) and directly ABOVE the box 'DC Received from ... Contractor'. Read the handwritten date after 'Date :' in that row only; the signature there is the engineer's (a long cursive name). NEVER take the date from the 'DC Received from ... Contractor' box below it (the document-control receipt: a contractor name, a date, a time and a short signature), and never from the bottom margin of the page (bottom-right or bottom-center), where a receipt date and signature are also written: those are receipt marks, not the engineer's approval. Dates in the upper part of the form (Date of Issue, the form Date, Requested By / Received By) are not this field either. Read this date independently of the approval type: when the engineer's row has a handwritten date, return it even if none of the options is marked. If that row has no handwritten date, leave this field empty. This is an actual completed-event date: it must not be later than the trusted current date and must not be earlier than Inspection Date. Apply these time constraints only to resolve two or more genuinely plausible visual readings of an unclear handwritten digit. Never alter a visually clear date; if a clear date violates a constraint, preserve it and flag a validation conflict for user review.",
             "Remarks": "Always leave this column empty — it is filled in automatically after extraction based on the inspection result.",
-            "Receive date": "This field must be searched for visually on every MIR document, even when no spatial highlight is available. Inspect the entire bottom margin of the first page from edge to edge, looking first at the bottom-right and then the bottom-center. The date is normally handwritten and may be outside the printed form border or below the main boxes; do not ignore it merely because it is in the margin. The instruction for the 'Comments' column to ignore bottom-margin text applies ONLY to Comments and must never be applied to Receive date. Do not copy Inspection Date, Engineer Approval Date, the current date, or a file timestamp. If a handwritten receive date is visibly present in the bottom margin, return it; leave this column empty only after carefully checking the complete bottom margin and finding no readable receive date. This is an actual completed-event date: it must not be later than the trusted current date and must not be earlier than Inspection Date. Apply these time constraints only to resolve two or more genuinely plausible visual readings of an unclear handwritten digit. Never alter a visually clear date; if a clear date violates a constraint, preserve it and flag a validation conflict for user review."
+            "Receive date": "This is the date the document control (DC) received the file from the contractor. Newer form: the last box of the form, printed 'DC Received from <contractor's name> Contractor', with 'Date :', 'Time:' and 'Signature:' (a short signature) - take the date after 'Date :' in that box. Older form: a box 'Received from Contractor' with a date and a signature, or the same date and signature written by hand in the bottom margin of the first page, usually at the bottom-right, otherwise bottom-center, outside or below the form border. Look at that box first, then at the bottom margin. Never take this date from the engineer's own row (the 'Date :', 'Time:', 'Signature:' row just under the PDC's Comments area), and never copy Inspection Date, Engineer Approval Date, the form Date, the current date or a file timestamp. Leave this column empty only after checking the receive box and the whole bottom margin and finding no readable receive date. This is an actual completed-event date: it must not be later than the trusted current date and must not be earlier than Inspection Date. Apply these time constraints only to resolve two or more genuinely plausible visual readings of an unclear handwritten digit. Never alter a visually clear date; if a clear date violates a constraint, preserve it and flag a validation conflict for user review."
           },
           "column_aliases": {},
           "ai_input_scope": "first_page_only",
@@ -797,7 +797,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.7.0",
+      "version": "1.4.0",
       "payload": {
         "app": "DC APP",
         "type": "template",
@@ -808,7 +808,7 @@
           "aliases": [
             "SI"
           ],
-          "template_version": "1.7.0",
+          "template_version": "1.4.0",
           "keyword": "SITE INSTRUCTION",
           "columns": [
             "Reference No.",
@@ -863,7 +863,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.7.0",
+      "version": "1.4.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -872,7 +872,7 @@
           "template_id": "1430b1b6-aaa8-4cb2-9660-6ec4885b131f",
           "name": "NCR",
           "aliases": [],
-          "template_version": "1.7.0",
+          "template_version": "1.4.0",
           "keyword": "NON-CONFORMANCE REPORT",
           "columns": [
             "NCR No.",
@@ -970,7 +970,178 @@
             "coordinate_scale": 1000,
             "fields": {}
           },
+          "template_baseline": {
+            "derived_columns": {},
+            "column_instructions": {}
+          },
           "verify_columns": [],
+          "disabled": false
+        }
+      }
+    },
+    {
+      "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
+      "name": "Incoming Letter",
+      "aliases": [
+        "INC"
+      ],
+      "tags": [
+        "DC"
+      ],
+      "version": "1.5.0",
+      "payload": {
+        "app": "DC APP",
+        "type": "template",
+        "version": 2,
+        "template": {
+          "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
+          "name": "Incoming Letter",
+          "aliases": [
+            "INC"
+          ],
+          "template_version": "1.5.0",
+          "keyword": "Issued By: Elsewedy Electric PSP",
+          "columns": [
+            "Dispatch Date",
+            "PSP Document No",
+            "DMS Standard No",
+            "Subject",
+            "Action by",
+            "Issued From",
+            "Issued To",
+            "Reference",
+            "SEC Reply Related Documents",
+            "Actual Reply Date",
+            "Doc Status"
+          ],
+          "primary_key_column": "PSP Document No",
+          "duplicate_policy": {
+            "enabled": true,
+            "secondary_key_column": ""
+          },
+          "column_instructions": {
+            "Dispatch Date": "Same as the Issue Date (e.g. 'Issue Date: 27/10/2026'). Write it as dd/mm/yyyy.",
+            "PSP Document No": "Its box is labeled 'Letter No.' (also repeated as 'Reference Number' under the logo; older layout: 'Document Number'). Write it with single hyphens, e.g. 2028-PSP-PDC-L-00072 (the printed double hyphen '--' is a layout artifact). Letters of this template are issued BY Elsewedy Electric PSP; a letter written by PDC with a 'PDC ref' belongs to 'Outgoing Letter'.",
+            "DMS Standard No": "Same as the Standard Number if a field with that label exists. This letter layout usually has none; then leave it empty.",
+            "Subject": "Same as the 'Subject:' line, without the label.",
+            "Action by": "Always set this to PSP.",
+            "Issued From": "Always Elsewedy Electric PSP.",
+            "Issued To": "Always SEPDC.",
+            "Reference": "Same as the 'Reference:' line (a letter number such as 2028-PSP-PDC-L-00063), written with single hyphens; if it is not present, leave it empty.",
+            "SEC Reply Related Documents": "Its box is labeled 'Reply To:'. If it is empty or not present, do not put any data for it.",
+            "Actual Reply Date": "This column is linked to the 'SEC Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
+            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty."
+          },
+          "ai_input_scope": "first_page_only",
+          "row_color_rules": {},
+          "archive_settings": {
+            "keep_all_pages": true,
+            "keep_sorted_export": true,
+            "sort_column": "PSP Document No",
+            "fill_empty_rows_first": true,
+            "quick_filter_field": "Doc Status",
+            "export_target": {
+              "excel_path": "C:/Users/Bandar.Alharbi/OneDrive - ELSEWEDY ELECTRIC POWER SYSTEM PROJECTS/PDC shared folder Ar Rass/08. Incoming and Outgoing Letters/rigster/Ar Rass Synchronous Condenser Project Log Register(Letter).xlsx",
+              "sheet_name": "2028 ARRASS Inc.(L)",
+              "enabled": true
+            },
+            "pdf_move_target": {
+              "enabled": false,
+              "receive": {
+                "base_folder": "",
+                "sub_column": "",
+                "rules": []
+              },
+              "finished": {
+                "base_folder": "",
+                "sub_column": "",
+                "rules": []
+              }
+            }
+          },
+          "checkbox_columns": [],
+          "derived_columns": {},
+          "spatial_anchors": {
+            "format_version": 1,
+            "coordinate_format": "ymin_xmin_ymax_xmax",
+            "coordinate_scale": 1000,
+            "fields": {}
+          },
+          "disabled": false
+        }
+      }
+    },
+    {
+      "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
+      "name": "Outgoing Letter",
+      "aliases": [
+        "OUT"
+      ],
+      "tags": [
+        "DC"
+      ],
+      "version": "1.5.0",
+      "payload": {
+        "app": "DC APP",
+        "type": "template",
+        "version": 2,
+        "template": {
+          "name": "Outgoing Letter",
+          "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
+          "aliases": [
+            "OUT"
+          ],
+          "template_version": "1.5.0",
+          "keyword": "Thermal Generation Project Department | Issued By: Saudi Electricity Project Development Company | Issued By: PDC",
+          "columns": [
+            "Issue Date",
+            "SEC Letter No.",
+            "Subject",
+            "Issued by",
+            "Issued From",
+            "Issued To",
+            "Reference",
+            "PSP Reply Related Documents",
+            "Actual Reply Date",
+            "Doc Status",
+            "Remarks"
+          ],
+          "primary_key_column": "SEC Letter No.",
+          "column_instructions": {
+            "Issue Date": "Same as the letter date ('Date: (Sep. 29, 2026).' or 'Issue Date:'). Write it as dd/mm/yyyy, e.g. 29/09/2026.",
+            "SEC Letter No.": "The letter's own number. Its box is labeled 'PDC ref:' on PDC letterhead (or 'Letter No.' / 'Document Number' in a DMS layout). Copy it as printed with single hyphens, e.g. 01PDC-PSP-SCP-L-00282. Letters of this template are issued BY PDC TO PSP. PDC, SEPDC and 'Saudi Electricity Project Development Company' are the SAME entity, however it is written; the sender (letterhead / 'Issued By'), not the addressee, decides. A letter whose sender is Elsewedy Electric PSP belongs to 'Incoming Letter'.",
+            "Subject": "Same as the 'Subject:' line, without the label.",
+            "Issued by": "Always set this to PDC (the same entity as SEPDC / Saudi Electricity Project Development Company).",
+            "Issued From": "Always SEPDC (the same entity as PDC / Saudi Electricity Project Development Company).",
+            "Issued To": "Always Elsewedy Electric PSP.",
+            "Reference": "Same as a field labeled 'Reference:' (a letter number). The words 'With reference to subject matter' in the body are NOT a reference. If there is no such field, leave it empty.",
+            "PSP Reply Related Documents": "Its box is usually labeled 'Reply To'. If it is empty or not present, do not put any data for it. Never take numbers from the body text.",
+            "Actual Reply Date": "This column is linked to the 'PSP Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
+            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty.",
+            "Remarks": "Leave it empty."
+          },
+          "ai_input_scope": "first_page_only",
+          "row_color_rules": {},
+          "archive_settings": {
+            "keep_all_pages": true,
+            "keep_sorted_export": true,
+            "sort_column": "SEC Letter No.",
+            "fill_empty_rows_first": false,
+            "quick_filter_field": "Doc Status",
+            "export_target": {
+              "excel_path": "C:/Users/Bandar.Alharbi/OneDrive - ELSEWEDY ELECTRIC POWER SYSTEM PROJECTS/PDC shared folder Ar Rass/08. Incoming and Outgoing Letters/rigster/Ar Rass Synchronous Condenser Project Log Register(Letter).xlsx",
+              "sheet_name": "2028 ARRASS Out.(L)",
+              "enabled": true
+            }
+          },
+          "checkbox_columns": [],
+          "derived_columns": {},
+          "spatial_anchors": {
+            "format_version": 1,
+            "coordinate_format": "ymin_xmin_ymax_xmax",
+            "coordinate_scale": 1000,
+            "fields": {}
+          },
           "disabled": false
         }
       }
@@ -982,7 +1153,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.7.0",
+      "version": "1.2.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -991,7 +1162,7 @@
           "template_id": "976e7823-1d4f-4940-949a-a02120390a46",
           "name": "Transmittal",
           "aliases": [],
-          "template_version": "1.7.0",
+          "template_version": "1.2.0",
           "keyword": "Transmittal",
           "columns": [
             "Transmittal No.",
@@ -1538,6 +1709,10 @@
             "coordinate_scale": 1000,
             "fields": {}
           },
+          "template_baseline": {
+            "derived_columns": {},
+            "column_instructions": {}
+          },
           "verify_columns": [],
           "disabled": false
         }
@@ -1551,7 +1726,7 @@
         "DC",
         "safety"
       ],
-      "version": "1.7.0",
+      "version": "1.2.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -1560,7 +1735,7 @@
           "template_id": "b75781b4-54cd-486b-b65c-77fe58dee216",
           "name": "Site Observation Register",
           "aliases": [],
-          "template_version": "1.7.0",
+          "template_version": "1.2.0",
           "keyword": "HSE Daily Observation Report",
           "columns": [
             "SN.",
@@ -1826,6 +2001,10 @@
             "coordinate_scale": 1000,
             "fields": {}
           },
+          "template_baseline": {
+            "derived_columns": {},
+            "column_instructions": {}
+          },
           "verify_columns": [],
           "disabled": false,
           "match_policy": {
@@ -1836,150 +2015,6 @@
             ],
             "repeats": "ordered"
           }
-        }
-      }
-    },
-    {
-      "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
-      "name": "Incoming Letter",
-      "aliases": [
-        "INC"
-      ],
-      "tags": [
-        "DC"
-      ],
-      "version": "1.7.0",
-      "payload": {
-        "app": "DC APP",
-        "type": "template",
-        "version": 2,
-        "template": {
-          "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
-          "name": "Incoming Letter",
-          "aliases": [
-            "INC"
-          ],
-          "template_version": "1.7.0",
-          "keyword": "Issued By: Elsewedy Electric PSP",
-          "columns": [
-            "Dispatch Date",
-            "PSP Document No",
-            "DMS Standard No",
-            "Subject",
-            "Action by",
-            "Issued From",
-            "Issued To",
-            "Reference",
-            "SEC Reply Related Documents",
-            "Actual Reply Date",
-            "Doc Status"
-          ],
-          "primary_key_column": "PSP Document No",
-          "duplicate_policy": {
-            "enabled": true,
-            "secondary_key_column": ""
-          },
-          "column_instructions": {
-            "Dispatch Date": "Same as the Issue Date (e.g. 'Issue Date: 27/10/2026'). Write it as dd/mm/yyyy.",
-            "PSP Document No": "Its box is labeled 'Letter No.' (also repeated as 'Reference Number' under the logo; older layout: 'Document Number'). Write it with single hyphens, e.g. 2028-PSP-PDC-L-00072 (the printed double hyphen '--' is a layout artifact). Letters of this template are issued BY Elsewedy Electric PSP; a letter written by PDC with a 'PDC ref' belongs to 'Outgoing Letter'.",
-            "DMS Standard No": "Same as the Standard Number if a field with that label exists. This letter layout usually has none; then leave it empty.",
-            "Subject": "Same as the 'Subject:' line, without the label.",
-            "Action by": "Always set this to PSP.",
-            "Issued From": "Always Elsewedy Electric PSP.",
-            "Issued To": "Always SEPDC.",
-            "Reference": "Same as the 'Reference:' line (a letter number such as 2028-PSP-PDC-L-00063), written with single hyphens; if it is not present, leave it empty.",
-            "SEC Reply Related Documents": "Its box is labeled 'Reply To:'. If it is empty or not present, do not put any data for it.",
-            "Actual Reply Date": "This column is linked to the 'SEC Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
-            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty."
-          },
-          "ai_input_scope": "first_page_only",
-          "row_color_rules": {},
-          "archive_settings": {
-            "keep_all_pages": true,
-            "keep_sorted_export": true,
-            "sort_column": "PSP Document No",
-            "fill_empty_rows_first": true,
-            "quick_filter_field": "Doc Status"
-          },
-          "checkbox_columns": [],
-          "derived_columns": {},
-          "spatial_anchors": {
-            "format_version": 1,
-            "coordinate_format": "ymin_xmin_ymax_xmax",
-            "coordinate_scale": 1000,
-            "fields": {}
-          },
-          "disabled": false
-        }
-      }
-    },
-    {
-      "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
-      "name": "Outgoing Letter",
-      "aliases": [
-        "OUT"
-      ],
-      "tags": [
-        "DC"
-      ],
-      "version": "1.7.0",
-      "payload": {
-        "app": "DC APP",
-        "type": "template",
-        "version": 2,
-        "template": {
-          "name": "Outgoing Letter",
-          "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
-          "aliases": [
-            "OUT"
-          ],
-          "template_version": "1.7.0",
-          "keyword": "Thermal Generation Project Department | Issued By: Saudi Electricity Project Development Company | Issued By: PDC",
-          "columns": [
-            "Issue Date",
-            "SEC Letter No.",
-            "Subject",
-            "Issued by",
-            "Issued From",
-            "Issued To",
-            "Reference",
-            "PSP Reply Related Documents",
-            "Actual Reply Date",
-            "Doc Status",
-            "Remarks"
-          ],
-          "primary_key_column": "SEC Letter No.",
-          "column_instructions": {
-            "Issue Date": "Same as the letter date ('Date: (Sep. 29, 2026).' or 'Issue Date:'). Write it as dd/mm/yyyy, e.g. 29/09/2026.",
-            "SEC Letter No.": "The letter's own number. Its box is labeled 'PDC ref:' on PDC letterhead (or 'Letter No.' / 'Document Number' in a DMS layout). Copy it as printed with single hyphens, e.g. 01PDC-PSP-SCP-L-00282. Letters of this template are issued BY PDC TO PSP. PDC, SEPDC and 'Saudi Electricity Project Development Company' are the SAME entity, however it is written; the sender (letterhead / 'Issued By'), not the addressee, decides. A letter whose sender is Elsewedy Electric PSP belongs to 'Incoming Letter'.",
-            "Subject": "Same as the 'Subject:' line, without the label.",
-            "Issued by": "Always set this to PDC (the same entity as SEPDC / Saudi Electricity Project Development Company).",
-            "Issued From": "Always SEPDC (the same entity as PDC / Saudi Electricity Project Development Company).",
-            "Issued To": "Always Elsewedy Electric PSP.",
-            "Reference": "Same as a field labeled 'Reference:' (a letter number). The words 'With reference to subject matter' in the body are NOT a reference. If there is no such field, leave it empty.",
-            "PSP Reply Related Documents": "Its box is usually labeled 'Reply To'. If it is empty or not present, do not put any data for it. Never take numbers from the body text.",
-            "Actual Reply Date": "This column is linked to the 'PSP Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
-            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty.",
-            "Remarks": "Leave it empty."
-          },
-          "ai_input_scope": "first_page_only",
-          "row_color_rules": {},
-          "archive_settings": {
-            "keep_all_pages": true,
-            "keep_sorted_export": true,
-            "sort_column": "SEC Letter No.",
-            "fill_empty_rows_first": false,
-            "quick_filter_field": "Doc Status"
-          },
-          "checkbox_columns": [],
-          "derived_columns": {},
-          "spatial_anchors": {
-            "format_version": 1,
-            "coordinate_format": "ymin_xmin_ymax_xmax",
-            "coordinate_scale": 1000,
-            "fields": {}
-          },
-          "disabled": false
         }
       }
     }
