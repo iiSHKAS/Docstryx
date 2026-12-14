@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T06:21:05Z",
+  "generated_at": "2026-12-14T06:58:39Z",
   "app": {
     "version": "1.2.7",
     "asset_name": "Docstryx.exe",
@@ -17,7 +17,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.5.1",
+      "version": "1.8.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -62,7 +62,7 @@
           "aliases": [
             "IR"
           ],
-          "template_version": "1.5.1",
+          "template_version": "1.8.0",
           "keyword": "ITP",
           "columns": [
             "RFI Number",
@@ -90,10 +90,10 @@
             "secondary_key_column": "RFI Revision Number"
           },
           "column_instructions": {
-            "RFI Number": "Located below the text 'RFI Number'. ignor any additonal latters after the number",
+            "RFI Number": "Located below the text 'RFI Number' (the same number is also printed in the header block 'Document ID No:', which may wrap onto two lines: join the lines with no space). Ignore any additional letters after the number. Copy every part exactly as printed, character by character, in the SAME ORDER and with the same hyphens. The discipline letter may be printed before 'IR' (2028-PSP-PDC-E-IR-000002) or after it (2028-PSP-PDC-IR-E-000002), or be absent for Civil (2028-PSP-PDC-IR-000119): never move, add, drop or normalize it, and never reorder the parts. The value is the whole number (the year, every code, and the final serial with its leading zeros) without a label, spaces or the revision number. Never take the number, or its order, from the file name.",
             "RFI Revision Number": "Always located at the top, in the left corner, next to the text 'Rev. No' (sometimes printed as 'Rev. N'). Read the digits exactly as printed, then strip every leading zero character until the first non-zero digit is reached — do not remove a zero that is not a leading zero (e.g. '10' stays '10', '203' stays '203'). If the number consists only of zeros, the result must be a single '0' (never an empty string). Apply this normalization consistently on every document. Examples: '000' -> '0', '00' -> '0', '0' -> '0', '01' -> '1', '007' -> '7', '010' -> '10', '002' -> '2', '12' -> '12'.",
             "Inspection Date": "Located below the text 'Inspection date'.",
-            "Discipline": "If the document number contains the letter 'C', the discipline is Civil. If it contains the letter 'E', the discipline is Electrical.If it contains the letter 'M', the discipline is Mechanical.",
+            "Discipline": "Look at the position immediately adjacent to 'IR' in the document number — the discipline letter can appear either right before 'IR' or right after it, always set off by hyphens on both sides. The discipline is Civil in two cases: if there is no such letter in either of those two adjacent positions at all (e.g. 2028-PSP-PDC-IR-000119), or if that letter is 'C' (e.g. 2028-PSP-PDC-IR-C-000002). If it is 'E', the discipline is Electrical (2028-PSP-PDC-E-IR-000002 or 2028-PSP-PDC-IR-E-000002). If it is 'M', the discipline is Mechanical. Do not rely on any letter appearing elsewhere in the number (the 'C' of 'PDC' is not a discipline) — only these two positions directly touching 'IR' determine the discipline.",
             "Site Location": "Always set this to 'General', written in English only.",
             "WBS Number": "Always located below the text 'WBS number'.",
             "ITP reference": "Always located below the text 'ITP reference' — extract the number only, without the word 'ITP'.",
@@ -353,7 +353,13 @@
           "verify_columns": [
             "Drawing or Document Nos."
           ],
-          "disabled": false
+          "disabled": false,
+          "date_rules": {
+            "Engineer Approval Date": {
+              "not_after_today": true,
+              "not_before": "Inspection Date"
+            }
+          }
         }
       }
     },
@@ -366,7 +372,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.5.1",
+      "version": "1.8.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -408,7 +414,7 @@
           "aliases": [
             "MIR"
           ],
-          "template_version": "1.5.1",
+          "template_version": "1.8.0",
           "keyword": "Request for Inspected Material",
           "columns": [
             "MIR Number",
@@ -434,7 +440,7 @@
             "secondary_key_column": ""
           },
           "column_instructions": {
-            "MIR Number": "Located next to the text 'Ref. No'.",
+            "MIR Number": "The document number is printed twice on page 1: in the box 'Ref. No.' (the top right of the form body, on ONE line, next to 'Rev.') and in the header block 'Document ID No:' (top left), which often wraps onto two lines, e.g. '2028-PSP-PDC-MIR-' then 'M-000033'. Read it from the 'Ref. No.' line, and use the header only to confirm it, joining its wrapped lines into one number with no space. Copy every part exactly as printed, character by character, in the SAME ORDER and with the same hyphens. The discipline letter may be printed before 'MIR' (2028-PSP-PDC-E-MIR-000002) or after it (2028-PSP-PDC-MIR-E-000002), or be absent for Civil (2028-PSP-PDC-MIR-000119): never move, add, drop or normalize it, and never reorder the parts. The value is the whole number (the year, every code, and the final serial with its leading zeros) without a label, spaces or the revision number. Never take the number, or its order, from the file name.",
             "MIR Revision Number": "Always located at the top, in the left corner, next to the text 'Rev. No' (sometimes printed as 'Rev. N'). Read the digits exactly as printed, then strip every leading zero character until the first non-zero digit is reached — do not remove a zero that is not a leading zero (e.g. '10' stays '10', '203' stays '203'). If the number consists only of zeros, the result must be a single '0' (never an empty string). Apply this normalization consistently on every document. Examples: '000' -> '0', '00' -> '0', '0' -> '0', '01' -> '1', '007' -> '7', '010' -> '10', '002' -> '2', '12' -> '12'.",
             "Inspection Date": "Usually the date located in the middle of the page, below the text 'Date'.",
             "Discipline": "Look at the position immediately adjacent to 'MIR' in the document number — the discipline letter can appear either right before 'MIR' or right after it, always set off by hyphens on both sides. The discipline is Civil in two cases: if there is no such letter in either of those two adjacent positions at all (e.g. 2028-PSP-PDC-MIR-0000119), or if that letter is 'C' (e.g. 2028-PSP-PDC-MIR-C-000002) — both mean Civil. If there is a single letter immediately before 'MIR' (e.g. 2028-PSP-PDC-E-MIR-000002) or immediately after it (e.g. 2028-PSP-PDC-MIR-E-000002) and it is 'E', the discipline is Electrical. If it is 'M', the discipline is Mechanical. Do not rely on any letter appearing elsewhere in the number — only these two positions directly touching 'MIR' determine the discipline.",
@@ -784,7 +790,13 @@
             }
           },
           "verify_columns": [],
-          "disabled": false
+          "disabled": false,
+          "date_rules": {
+            "Engineer Approval Date": {
+              "not_after_today": true,
+              "not_before": "Inspection Date"
+            }
+          }
         }
       }
     },
@@ -797,7 +809,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.4.0",
+      "version": "1.8.0",
       "payload": {
         "app": "DC APP",
         "type": "template",
@@ -808,7 +820,7 @@
           "aliases": [
             "SI"
           ],
-          "template_version": "1.4.0",
+          "template_version": "1.8.0",
           "keyword": "SITE INSTRUCTION",
           "columns": [
             "Reference No.",
@@ -863,7 +875,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.4.0",
+      "version": "1.8.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -872,7 +884,7 @@
           "template_id": "1430b1b6-aaa8-4cb2-9660-6ec4885b131f",
           "name": "NCR",
           "aliases": [],
-          "template_version": "1.4.0",
+          "template_version": "1.8.0",
           "keyword": "NON-CONFORMANCE REPORT",
           "columns": [
             "NCR No.",
@@ -970,178 +982,7 @@
             "coordinate_scale": 1000,
             "fields": {}
           },
-          "template_baseline": {
-            "derived_columns": {},
-            "column_instructions": {}
-          },
           "verify_columns": [],
-          "disabled": false
-        }
-      }
-    },
-    {
-      "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
-      "name": "Incoming Letter",
-      "aliases": [
-        "INC"
-      ],
-      "tags": [
-        "DC"
-      ],
-      "version": "1.5.0",
-      "payload": {
-        "app": "DC APP",
-        "type": "template",
-        "version": 2,
-        "template": {
-          "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
-          "name": "Incoming Letter",
-          "aliases": [
-            "INC"
-          ],
-          "template_version": "1.5.0",
-          "keyword": "Issued By: Elsewedy Electric PSP",
-          "columns": [
-            "Dispatch Date",
-            "PSP Document No",
-            "DMS Standard No",
-            "Subject",
-            "Action by",
-            "Issued From",
-            "Issued To",
-            "Reference",
-            "SEC Reply Related Documents",
-            "Actual Reply Date",
-            "Doc Status"
-          ],
-          "primary_key_column": "PSP Document No",
-          "duplicate_policy": {
-            "enabled": true,
-            "secondary_key_column": ""
-          },
-          "column_instructions": {
-            "Dispatch Date": "Same as the Issue Date (e.g. 'Issue Date: 27/10/2026'). Write it as dd/mm/yyyy.",
-            "PSP Document No": "Its box is labeled 'Letter No.' (also repeated as 'Reference Number' under the logo; older layout: 'Document Number'). Write it with single hyphens, e.g. 2028-PSP-PDC-L-00072 (the printed double hyphen '--' is a layout artifact). Letters of this template are issued BY Elsewedy Electric PSP; a letter written by PDC with a 'PDC ref' belongs to 'Outgoing Letter'.",
-            "DMS Standard No": "Same as the Standard Number if a field with that label exists. This letter layout usually has none; then leave it empty.",
-            "Subject": "Same as the 'Subject:' line, without the label.",
-            "Action by": "Always set this to PSP.",
-            "Issued From": "Always Elsewedy Electric PSP.",
-            "Issued To": "Always SEPDC.",
-            "Reference": "Same as the 'Reference:' line (a letter number such as 2028-PSP-PDC-L-00063), written with single hyphens; if it is not present, leave it empty.",
-            "SEC Reply Related Documents": "Its box is labeled 'Reply To:'. If it is empty or not present, do not put any data for it.",
-            "Actual Reply Date": "This column is linked to the 'SEC Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
-            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty."
-          },
-          "ai_input_scope": "first_page_only",
-          "row_color_rules": {},
-          "archive_settings": {
-            "keep_all_pages": true,
-            "keep_sorted_export": true,
-            "sort_column": "PSP Document No",
-            "fill_empty_rows_first": true,
-            "quick_filter_field": "Doc Status",
-            "export_target": {
-              "excel_path": "C:/Users/Bandar.Alharbi/OneDrive - ELSEWEDY ELECTRIC POWER SYSTEM PROJECTS/PDC shared folder Ar Rass/08. Incoming and Outgoing Letters/rigster/Ar Rass Synchronous Condenser Project Log Register(Letter).xlsx",
-              "sheet_name": "2028 ARRASS Inc.(L)",
-              "enabled": true
-            },
-            "pdf_move_target": {
-              "enabled": false,
-              "receive": {
-                "base_folder": "",
-                "sub_column": "",
-                "rules": []
-              },
-              "finished": {
-                "base_folder": "",
-                "sub_column": "",
-                "rules": []
-              }
-            }
-          },
-          "checkbox_columns": [],
-          "derived_columns": {},
-          "spatial_anchors": {
-            "format_version": 1,
-            "coordinate_format": "ymin_xmin_ymax_xmax",
-            "coordinate_scale": 1000,
-            "fields": {}
-          },
-          "disabled": false
-        }
-      }
-    },
-    {
-      "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
-      "name": "Outgoing Letter",
-      "aliases": [
-        "OUT"
-      ],
-      "tags": [
-        "DC"
-      ],
-      "version": "1.5.0",
-      "payload": {
-        "app": "DC APP",
-        "type": "template",
-        "version": 2,
-        "template": {
-          "name": "Outgoing Letter",
-          "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
-          "aliases": [
-            "OUT"
-          ],
-          "template_version": "1.5.0",
-          "keyword": "Thermal Generation Project Department | Issued By: Saudi Electricity Project Development Company | Issued By: PDC",
-          "columns": [
-            "Issue Date",
-            "SEC Letter No.",
-            "Subject",
-            "Issued by",
-            "Issued From",
-            "Issued To",
-            "Reference",
-            "PSP Reply Related Documents",
-            "Actual Reply Date",
-            "Doc Status",
-            "Remarks"
-          ],
-          "primary_key_column": "SEC Letter No.",
-          "column_instructions": {
-            "Issue Date": "Same as the letter date ('Date: (Sep. 29, 2026).' or 'Issue Date:'). Write it as dd/mm/yyyy, e.g. 29/09/2026.",
-            "SEC Letter No.": "The letter's own number. Its box is labeled 'PDC ref:' on PDC letterhead (or 'Letter No.' / 'Document Number' in a DMS layout). Copy it as printed with single hyphens, e.g. 01PDC-PSP-SCP-L-00282. Letters of this template are issued BY PDC TO PSP. PDC, SEPDC and 'Saudi Electricity Project Development Company' are the SAME entity, however it is written; the sender (letterhead / 'Issued By'), not the addressee, decides. A letter whose sender is Elsewedy Electric PSP belongs to 'Incoming Letter'.",
-            "Subject": "Same as the 'Subject:' line, without the label.",
-            "Issued by": "Always set this to PDC (the same entity as SEPDC / Saudi Electricity Project Development Company).",
-            "Issued From": "Always SEPDC (the same entity as PDC / Saudi Electricity Project Development Company).",
-            "Issued To": "Always Elsewedy Electric PSP.",
-            "Reference": "Same as a field labeled 'Reference:' (a letter number). The words 'With reference to subject matter' in the body are NOT a reference. If there is no such field, leave it empty.",
-            "PSP Reply Related Documents": "Its box is usually labeled 'Reply To'. If it is empty or not present, do not put any data for it. Never take numbers from the body text.",
-            "Actual Reply Date": "This column is linked to the 'PSP Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
-            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty.",
-            "Remarks": "Leave it empty."
-          },
-          "ai_input_scope": "first_page_only",
-          "row_color_rules": {},
-          "archive_settings": {
-            "keep_all_pages": true,
-            "keep_sorted_export": true,
-            "sort_column": "SEC Letter No.",
-            "fill_empty_rows_first": false,
-            "quick_filter_field": "Doc Status",
-            "export_target": {
-              "excel_path": "C:/Users/Bandar.Alharbi/OneDrive - ELSEWEDY ELECTRIC POWER SYSTEM PROJECTS/PDC shared folder Ar Rass/08. Incoming and Outgoing Letters/rigster/Ar Rass Synchronous Condenser Project Log Register(Letter).xlsx",
-              "sheet_name": "2028 ARRASS Out.(L)",
-              "enabled": true
-            }
-          },
-          "checkbox_columns": [],
-          "derived_columns": {},
-          "spatial_anchors": {
-            "format_version": 1,
-            "coordinate_format": "ymin_xmin_ymax_xmax",
-            "coordinate_scale": 1000,
-            "fields": {}
-          },
           "disabled": false
         }
       }
@@ -1153,7 +994,7 @@
       "tags": [
         "DC"
       ],
-      "version": "1.2.0",
+      "version": "1.8.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -1162,7 +1003,7 @@
           "template_id": "976e7823-1d4f-4940-949a-a02120390a46",
           "name": "Transmittal",
           "aliases": [],
-          "template_version": "1.2.0",
+          "template_version": "1.8.0",
           "keyword": "Transmittal",
           "columns": [
             "Transmittal No.",
@@ -1709,10 +1550,6 @@
             "coordinate_scale": 1000,
             "fields": {}
           },
-          "template_baseline": {
-            "derived_columns": {},
-            "column_instructions": {}
-          },
           "verify_columns": [],
           "disabled": false
         }
@@ -1726,7 +1563,7 @@
         "DC",
         "safety"
       ],
-      "version": "1.2.0",
+      "version": "1.8.0",
       "payload": {
         "app": "Docstryx",
         "type": "template",
@@ -1735,7 +1572,7 @@
           "template_id": "b75781b4-54cd-486b-b65c-77fe58dee216",
           "name": "Site Observation Register",
           "aliases": [],
-          "template_version": "1.2.0",
+          "template_version": "1.8.0",
           "keyword": "HSE Daily Observation Report",
           "columns": [
             "SN.",
@@ -2001,10 +1838,6 @@
             "coordinate_scale": 1000,
             "fields": {}
           },
-          "template_baseline": {
-            "derived_columns": {},
-            "column_instructions": {}
-          },
           "verify_columns": [],
           "disabled": false,
           "match_policy": {
@@ -2015,6 +1848,150 @@
             ],
             "repeats": "ordered"
           }
+        }
+      }
+    },
+    {
+      "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
+      "name": "Incoming Letter",
+      "aliases": [
+        "INC"
+      ],
+      "tags": [
+        "DC"
+      ],
+      "version": "1.8.0",
+      "payload": {
+        "app": "DC APP",
+        "type": "template",
+        "version": 2,
+        "template": {
+          "template_id": "bce7ebc3-3e4a-49c8-848f-93aa6051e26c",
+          "name": "Incoming Letter",
+          "aliases": [
+            "INC"
+          ],
+          "template_version": "1.8.0",
+          "keyword": "Issued By: Elsewedy Electric PSP",
+          "columns": [
+            "Dispatch Date",
+            "PSP Document No",
+            "DMS Standard No",
+            "Subject",
+            "Action by",
+            "Issued From",
+            "Issued To",
+            "Reference",
+            "SEC Reply Related Documents",
+            "Actual Reply Date",
+            "Doc Status"
+          ],
+          "primary_key_column": "PSP Document No",
+          "duplicate_policy": {
+            "enabled": true,
+            "secondary_key_column": ""
+          },
+          "column_instructions": {
+            "Dispatch Date": "Same as the Issue Date (e.g. 'Issue Date: 27/10/2026'). Write it as dd/mm/yyyy.",
+            "PSP Document No": "Its box is labeled 'Letter No.' (also repeated as 'Reference Number' under the logo; older layout: 'Document Number'). Write it with single hyphens, e.g. 2028-PSP-PDC-L-00072 (the printed double hyphen '--' is a layout artifact). Letters of this template are issued BY Elsewedy Electric PSP; a letter written by PDC with a 'PDC ref' belongs to 'Outgoing Letter'.",
+            "DMS Standard No": "Same as the Standard Number if a field with that label exists. This letter layout usually has none; then leave it empty.",
+            "Subject": "Same as the 'Subject:' line, without the label.",
+            "Action by": "Always set this to PSP.",
+            "Issued From": "Always Elsewedy Electric PSP.",
+            "Issued To": "Always SEPDC.",
+            "Reference": "Same as the 'Reference:' line (a letter number such as 2028-PSP-PDC-L-00063), written with single hyphens; if it is not present, leave it empty.",
+            "SEC Reply Related Documents": "Its box is labeled 'Reply To:'. If it is empty or not present, do not put any data for it.",
+            "Actual Reply Date": "This column is linked to the 'SEC Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
+            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty."
+          },
+          "ai_input_scope": "first_page_only",
+          "row_color_rules": {},
+          "archive_settings": {
+            "keep_all_pages": true,
+            "keep_sorted_export": true,
+            "sort_column": "PSP Document No",
+            "fill_empty_rows_first": true,
+            "quick_filter_field": "Doc Status"
+          },
+          "checkbox_columns": [],
+          "derived_columns": {},
+          "spatial_anchors": {
+            "format_version": 1,
+            "coordinate_format": "ymin_xmin_ymax_xmax",
+            "coordinate_scale": 1000,
+            "fields": {}
+          },
+          "disabled": false
+        }
+      }
+    },
+    {
+      "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
+      "name": "Outgoing Letter",
+      "aliases": [
+        "OUT"
+      ],
+      "tags": [
+        "DC"
+      ],
+      "version": "1.8.0",
+      "payload": {
+        "app": "DC APP",
+        "type": "template",
+        "version": 2,
+        "template": {
+          "name": "Outgoing Letter",
+          "template_id": "72ad9e9f-94ee-42a8-921f-544f9f596bdc",
+          "aliases": [
+            "OUT"
+          ],
+          "template_version": "1.8.0",
+          "keyword": "Thermal Generation Project Department | Issued By: Saudi Electricity Project Development Company | Issued By: PDC",
+          "columns": [
+            "Issue Date",
+            "SEC Letter No.",
+            "Subject",
+            "Issued by",
+            "Issued From",
+            "Issued To",
+            "Reference",
+            "PSP Reply Related Documents",
+            "Actual Reply Date",
+            "Doc Status",
+            "Remarks"
+          ],
+          "primary_key_column": "SEC Letter No.",
+          "column_instructions": {
+            "Issue Date": "Same as the letter date ('Date: (Sep. 29, 2026).' or 'Issue Date:'). Write it as dd/mm/yyyy, e.g. 29/09/2026.",
+            "SEC Letter No.": "The letter's own number. Its box is labeled 'PDC ref:' on PDC letterhead (or 'Letter No.' / 'Document Number' in a DMS layout). Copy it as printed with single hyphens, e.g. 01PDC-PSP-SCP-L-00282. Letters of this template are issued BY PDC TO PSP. PDC, SEPDC and 'Saudi Electricity Project Development Company' are the SAME entity, however it is written; the sender (letterhead / 'Issued By'), not the addressee, decides. A letter whose sender is Elsewedy Electric PSP belongs to 'Incoming Letter'.",
+            "Subject": "Same as the 'Subject:' line, without the label.",
+            "Issued by": "Always set this to PDC (the same entity as SEPDC / Saudi Electricity Project Development Company).",
+            "Issued From": "Always SEPDC (the same entity as PDC / Saudi Electricity Project Development Company).",
+            "Issued To": "Always Elsewedy Electric PSP.",
+            "Reference": "Same as a field labeled 'Reference:' (a letter number). The words 'With reference to subject matter' in the body are NOT a reference. If there is no such field, leave it empty.",
+            "PSP Reply Related Documents": "Its box is usually labeled 'Reply To'. If it is empty or not present, do not put any data for it. Never take numbers from the body text.",
+            "Actual Reply Date": "This column is linked to the 'PSP Reply Related Documents' column. If that column has data, set this to the same date as the Issue Date.",
+            "Doc Status": "Same as Status. There are only two possible states: 'In Process' and 'Archived'. If the letter shows no status, leave it empty.",
+            "Remarks": "Leave it empty."
+          },
+          "ai_input_scope": "first_page_only",
+          "row_color_rules": {},
+          "archive_settings": {
+            "keep_all_pages": true,
+            "keep_sorted_export": true,
+            "sort_column": "SEC Letter No.",
+            "fill_empty_rows_first": false,
+            "quick_filter_field": "Doc Status"
+          },
+          "checkbox_columns": [],
+          "derived_columns": {},
+          "spatial_anchors": {
+            "format_version": 1,
+            "coordinate_format": "ymin_xmin_ymax_xmax",
+            "coordinate_scale": 1000,
+            "fields": {}
+          },
+          "disabled": false
         }
       }
     }
